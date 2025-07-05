@@ -13,7 +13,7 @@ Welcome to Coda! This guide will help you get up and running with your AI-powere
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/dannyl1u/coda-code-assistant.git
+git clone https://github.com/djvolz/coda-code-assistant.git
 cd coda-code-assistant
 ```
 
@@ -125,6 +125,8 @@ uv run coda
 Use these commands during chat:
 - `/help` - Show available commands
 - `/mode <mode>` - Switch AI personality
+- `/session save` - Save your conversation
+- `/session load` - Resume a previous conversation
 - `/clear` - Clear conversation
 - `/exit` - Exit Coda
 
@@ -179,6 +181,7 @@ $EDITOR ~/.config/coda/config.toml
 ## Next Steps
 
 - Learn about [[AI Modes]] for specialized assistance
+- Master [[Session Management]] to save and resume conversations
 - Explore [[User Guide]] for advanced features
 - Check [[Configuration]] for detailed setup options
 - Join our [Discord](https://discord.gg/coda) community
@@ -197,4 +200,4 @@ uv run coda --version
 
 ---
 
-*Need help? Open an [issue](https://github.com/dannyl1u/coda-code-assistant/issues) on GitHub.*
+*Need help? Open an [issue](https://github.com/djvolz/coda-code-assistant/issues) on GitHub.*

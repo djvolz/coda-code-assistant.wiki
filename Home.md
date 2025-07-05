@@ -17,6 +17,7 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 - **[[Configuration]]** - Setting up providers and customization
 - **[[Command Reference]]** - All available commands and options
 - **[[AI Modes]]** - Specialized AI personalities for different tasks
+- **[[Session Management]]** - Save, load, and manage conversations
 - **[[Examples]]** - Common use cases and examples
 
 ### For Developers
@@ -30,7 +31,7 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 - **[[OCI GenAI Integration]]** - Oracle Cloud Infrastructure setup
 - **[[Provider Architecture]]** - How providers work
 - **[[API Documentation]]** - Internal APIs and interfaces
-- **[Roadmap](https://github.com/dannyl1u/coda-code-assistant/blob/main/ROADMAP.md)** - Future plans and development phases
+- **[Roadmap](https://github.com/djvolz/coda-code-assistant/blob/main/ROADMAP.md)** - Future plans and development phases
 
 ## 🎯 Key Features
 
@@ -38,14 +39,15 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 - **Privacy-First**: Your code stays on your machine
 - **Rich Terminal UI**: Beautiful, interactive interface
 - **Specialized AI Modes**: Optimized for different programming tasks
+- **Session Management**: Save and resume conversations
 - **Flexible Configuration**: Customize to your workflow
 - **Extensible Architecture**: Easy to add new providers
 
 ## 🔗 Project Links
 
-- [GitHub Repository](https://github.com/dannyl1u/coda-code-assistant)
-- [Issue Tracker](https://github.com/dannyl1u/coda-code-assistant/issues)
-- [Releases](https://github.com/dannyl1u/coda-code-assistant/releases)
+- [GitHub Repository](https://github.com/djvolz/coda-code-assistant)
+- [Issue Tracker](https://github.com/djvolz/coda-code-assistant/issues)
+- [Releases](https://github.com/djvolz/coda-code-assistant/releases)
 
 ## 📋 Latest Updates
 
@@ -53,4 +55,4 @@ Check the [[Changelog]] for the latest features and improvements.
 
 ---
 
-*This wiki is continuously updated. If you find any issues or have suggestions, please [open an issue](https://github.com/dannyl1u/coda-code-assistant/issues).*
+*This wiki is continuously updated. If you find any issues or have suggestions, please [open an issue](https://github.com/djvolz/coda-code-assistant/issues).*
