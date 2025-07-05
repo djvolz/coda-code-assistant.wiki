@@ -354,7 +354,7 @@ When adding new features to the OCI GenAI provider:
 - [OCI GenAI Documentation](https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm)
 - [OCI Python SDK](https://docs.oracle.com/en-us/iaas/tools/python/latest/)
 - [Server-Sent Events Spec](https://html.spec.whatwg.org/multipage/server-sent-events.html)
-- [Roadmap](https://github.com/dannyl1u/coda-code-assistant/blob/main/ROADMAP.md) - Project roadmap and architecture
+- [Roadmap](https://github.com/djvolz/coda-code-assistant/blob/main/ROADMAP.md) - Project roadmap and architecture
 
 ---
 

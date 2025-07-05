@@ -4,7 +4,7 @@ Welcome to Coda development! This guide will help you contribute to Coda effecti
 
 ## Getting Started
 
-**First, read the [Roadmap](https://github.com/dannyl1u/coda-code-assistant/blob/main/ROADMAP.md) for architecture and planned features.**
+**First, read the [Roadmap](https://github.com/djvolz/coda-code-assistant/blob/main/ROADMAP.md) for architecture and planned features.**
 
 Coda is a multi-provider CLI code assistant providing a unified interface for LLMs (OCI GenAI, OpenAI, Anthropic, Ollama). Built for developers who prefer terminal workflows.
 
@@ -17,7 +17,7 @@ Coda is a multi-provider CLI code assistant providing a unified interface for LL
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Clone and setup
-git clone https://github.com/dannyl1u/coda-code-assistant.git
+git clone https://github.com/djvolz/coda-code-assistant.git
 cd coda-code-assistant
 uv sync --all-extras
 ```
@@ -207,7 +207,7 @@ Version format: `year.month.day.HHMM` (e.g., `2024.07.05.1430`)
 - LiteLLM integration
 - Ollama support
 
-See [Roadmap](https://github.com/dannyl1u/coda-code-assistant/blob/main/ROADMAP.md) for complete development phases.
+See [Roadmap](https://github.com/djvolz/coda-code-assistant/blob/main/ROADMAP.md) for complete development phases.
 
 ## Common Issues & Debugging
 

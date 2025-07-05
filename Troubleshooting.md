@@ -263,7 +263,7 @@ Check logs in:
 
 If issues persist:
 
-1. **Check existing issues**: [GitHub Issues](https://github.com/dannyl1u/coda-code-assistant/issues)
+1. **Check existing issues**: [GitHub Issues](https://github.com/djvolz/coda-code-assistant/issues)
 
 2. **Search the wiki**: Use the search function above
 
@@ -273,7 +273,7 @@ If issues persist:
    - Steps to reproduce
    - Debug output (use `--debug` flag)
 
-4. **Join discussions**: [GitHub Discussions](https://github.com/dannyl1u/coda-code-assistant/discussions)
+4. **Join discussions**: [GitHub Discussions](https://github.com/djvolz/coda-code-assistant/discussions)
 
 ### Issue Template
 

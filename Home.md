@@ -4,44 +4,41 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 
 ## 🚀 Quick Links
 
-- [[Getting Started]] - Installation and setup guide
-- [[User Guide]] - How to use Coda effectively
-- [[Development Guide]] - Contributing to Coda
-- [[API Reference]] - Technical documentation
+- [[Getting-Started]] - Installation and setup guide
+- [[AI-Modes]] - Specialized AI personalities for different tasks
+- [[Session-Management]] - Save, load, and manage conversations
+- [[Configuration]] - Setting up providers and customization
 - [[Troubleshooting]] - Common issues and solutions
 
 ## 📖 Documentation Structure
 
 ### For Users
-- **[[Installation]]** - Step-by-step installation guide
+- **[[Getting-Started]]** - Installation and basic usage
 - **[[Configuration]]** - Setting up providers and customization
-- **[[Command Reference]]** - All available commands and options
-- **[[AI Modes]]** - Specialized AI personalities for different tasks
-- **[[Session Management]]** - Save, load, and manage conversations
-- **[[Examples]]** - Common use cases and examples
+- **[[AI-Modes]]** - Specialized AI personalities for different tasks
+- **[[Session-Management]]** - Save, load, and manage conversations
+- **[[OCI-GenAI-Integration]]** - Oracle Cloud Infrastructure setup
+- **[[Troubleshooting]]** - Common issues and solutions
 
 ### For Developers
-- **[[Contributing]]** - How to contribute to the project
-- **[[Architecture]]** - System design and components
-- **[[Development Setup]]** - Setting up your development environment
-- **[[Testing]]** - Running and writing tests
-- **[[Release Process]]** - How releases are managed
+- **[[Development-Guide]]** - Contributing and development setup
+- **[[Release-Process]]** - How releases are managed
+- **[[Roadmap]]** - Project roadmap and future plans
 
 ### Technical Reference
-- **[[OCI GenAI Integration]]** - Oracle Cloud Infrastructure setup
-- **[[Provider Architecture]]** - How providers work
-- **[[API Documentation]]** - Internal APIs and interfaces
-- **[Roadmap](https://github.com/djvolz/coda-code-assistant/blob/main/ROADMAP.md)** - Future plans and development phases
+- **[[OCI-GenAI-Integration]]** - Oracle Cloud Infrastructure setup
+- **[[Configuration]]** - Detailed configuration options
+- **[[Roadmap]]** - Future plans and development phases
 
 ## 🎯 Key Features
 
-- **Multi-Provider Support**: Works with OpenAI, Anthropic, Google, and Oracle Cloud
+- **Multi-Provider Support**: Oracle Cloud, LiteLLM (100+ providers), and Ollama
 - **Privacy-First**: Your code stays on your machine
-- **Rich Terminal UI**: Beautiful, interactive interface
-- **Specialized AI Modes**: Optimized for different programming tasks
-- **Session Management**: Save and resume conversations
-- **Flexible Configuration**: Customize to your workflow
-- **Extensible Architecture**: Easy to add new providers
+- **Rich Terminal UI**: Interactive shell with syntax highlighting
+- **7 Specialized AI Modes**: Optimized for code, debug, review, refactor, and more
+- **Session Management**: Auto-save, branch, search, and export conversations
+- **Flexible Configuration**: TOML-based config with environment overrides
+- **Date-Based Versioning**: Automated releases with conventional commits
 
 ## 🔗 Project Links
 
@@ -51,7 +48,11 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 
 ## 📋 Latest Updates
 
-Check the [[Changelog]] for the latest features and improvements.
+**Phase 4 Complete (July 5, 2025)**: Session Management with auto-save, branching, search, and export functionality.
+
+**Current Development**: Phase 5 - Tool Integration (MCP) - Target: July 12
+
+See [[Roadmap]] for detailed development phases and [[Release-Process]] for release information.
 
 ---
 
