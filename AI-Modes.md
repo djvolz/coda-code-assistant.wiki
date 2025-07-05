@@ -168,6 +168,17 @@ Python has a hierarchy of built-in exceptions:
 5. Create custom exceptions for domain-specific errors
 </details>
 
+### Example: SQL Injection Vulnerability
+
+```sql
+query = f"SELECT * FROM users WHERE id = {user_id}"
+```
+
+**Debug Mode**: Explains why the query fails with certain inputs  
+**Review Mode**: Immediately identifies SQL injection risk and security implications  
+**Refactor Mode**: Shows how to fix using parameterized queries  
+**Explain Mode**: Teaches about SQL injection attacks and prevention
+
 ## Tips for Effective Mode Usage
 
 1. **Start with the right mode**: Choose a mode that matches your current task
@@ -175,6 +186,18 @@ Python has a hierarchy of built-in exceptions:
 3. **Mode persists**: The mode stays active until you change it or clear the conversation
 4. **Combine modes**: Use different modes in sequence (e.g., debug → refactor → review)
 5. **Check current mode**: Use `/mode` without arguments to see the active mode
+
+## Mode Implementation Details
+
+Each mode sets a specific system prompt that guides the AI's behavior:
+
+- **General**: "You are a helpful AI assistant. Provide clear, accurate, and useful responses."
+- **Code**: "You are a helpful coding assistant. Focus on writing clean, efficient code."
+- **Debug**: "You are a debugging expert. Focus on identifying issues and solutions."
+- **Explain**: "You are a patient teacher. Provide detailed explanations."
+- **Review**: "You are a code reviewer. Focus on security, performance, best practices."
+- **Refactor**: "You are a refactoring specialist. Suggest improvements."
+- **Plan**: "You are a software architect. Help with system design and planning."
 
 ## Common Workflows
 

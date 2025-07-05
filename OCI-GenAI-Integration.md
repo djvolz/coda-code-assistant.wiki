@@ -2,6 +2,19 @@
 
 This document explains how the Oracle Cloud Infrastructure (OCI) Generative AI integration works in Coda, including implementation details, streaming response handling, and testing.
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Authentication](#authentication)
+- [Model Support](#model-support)
+- [Implementation Details](#implementation-details)
+- [Configuration](#configuration)
+- [Testing](#testing)
+- [Examples](#examples)
+- [Troubleshooting](#troubleshooting)
+- [Best Practices](#best-practices)
+
 ## Overview
 
 The OCI GenAI integration provides native support for Oracle's Generative AI service, offering access to over 30 models from providers like Cohere, Meta, and xAI. This integration was the first provider implemented in Coda and serves as a reference implementation for future providers.
