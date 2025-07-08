@@ -127,6 +127,8 @@ Use these commands during chat:
 - `/mode <mode>` - Switch AI personality
 - `/session save` - Save your conversation
 - `/session load` - Resume a previous conversation
+- `/tools` - Manage AI tools and capabilities
+- `/theme <name>` - Change color theme
 - `/clear` - Clear conversation
 - `/exit` - Exit Coda
 
@@ -156,8 +158,11 @@ Coda stores configuration in `~/.config/coda/config.toml`:
 # Default provider
 default_provider = "ollama"
 
-# Theme
-theme = "monokai"
+# UI Settings
+[ui]
+theme = "monokai"  # Available: default, monokai, solarized, nord, minimal
+show_thinking_indicator = true
+show_model_info = true
 
 # Provider-specific settings
 [providers.openai]
@@ -167,6 +172,13 @@ model = "gpt-4"
 [providers.ollama]
 base_url = "http://localhost:11434"
 model = "llama3.1"
+
+# Tool settings
+[tools]
+enabled = true
+filesystem_enabled = true
+git_enabled = true
+web_enabled = true
 ```
 
 Edit configuration:
@@ -178,11 +190,34 @@ Edit configuration:
 $EDITOR ~/.config/coda/config.toml
 ```
 
+## AI Tools & Capabilities
+
+Coda can now execute tasks using built-in tools:
+
+### Available Tools
+- **File Operations**: Read, write, and manage files
+- **Git Integration**: Status, diff, commit operations
+- **Web Tools**: Search the internet and fetch web content
+- **System Tools**: Execute shell commands safely
+
+### Using Tools
+Simply ask Coda to perform tasks that require tools:
+
+```
+You: "What files are in this directory?"
+Coda: [Uses list_files tool to show directory contents]
+
+You: "Search for information about Python decorators"
+Coda: [Uses web_search tool to find current information]
+```
+
+Manage tools with the `/tools` command. Learn more in [[Agent-Tools]].
+
 ## Next Steps
 
 - Learn about [[AI Modes]] for specialized assistance
 - Master [[Session Management]] to save and resume conversations
-- Explore [[User Guide]] for advanced features
+- Explore [[Agent-Tools]] for AI capabilities and tool usage
 - Check [[Configuration]] for detailed setup options
 - Join our [Discord](https://discord.gg/coda) community
 

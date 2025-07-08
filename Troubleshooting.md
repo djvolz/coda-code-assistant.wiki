@@ -209,6 +209,41 @@ coda
 1. Reset to default: `/theme default`
 2. List available themes: `/theme list`
 3. Check terminal color support
+4. Try a different theme variant (e.g., `monokai_dark` vs `monokai_light`)
+5. Ensure terminal supports 256 colors: `echo $TERM`
+
+## Tool & Agent Issues
+
+### Tools Not Working
+**Problem**: AI can't use tools or tools fail
+
+**Solution**:
+1. Check agent mode is enabled: `/agent status`
+2. Enable agent mode: `/agent on`
+3. Verify provider supports tools: Some models don't support function calling
+4. Check specific tool status: `/tools status`
+5. Enable debug mode to see tool calls: `uv run coda --debug`
+
+### Permission Denied for Tools
+**Problem**: Tools fail with permission errors
+
+**Solution**:
+1. Check file permissions in working directory
+2. Verify tool is enabled: `/tools info <tool_name>`
+3. Enable confirmation mode for safety:
+   ```toml
+   [tools]
+   require_confirmation = true
+   ```
+
+### Tool Execution Errors
+**Problem**: Tools execute but return errors
+
+**Solution**:
+1. Check working directory is correct
+2. Verify required files/programs exist
+3. Review tool output in debug mode
+4. Disable problematic tools: `/tools disable <tool_name>`
 
 ## Performance Issues
 
@@ -220,14 +255,20 @@ coda
 2. Check network latency
 3. Switch providers temporarily
 4. Use one-shot mode for simple queries: `uv run coda --one-shot "question"`
+5. Disable unnecessary tools to reduce processing
 
 ### High Resource Usage
 **Problem**: Coda using too much CPU/memory
 
 **Solution**:
-1. Close unused sessions: `/sessions clear`
+1. Close unused sessions: `/session delete old-sessions`
 2. Restart Coda periodically
 3. Check for memory leaks in debug mode
+4. Reduce agent max_iterations in config:
+   ```toml
+   [agent]
+   max_iterations = 5  # Lower from default 10
+   ```
 
 ## Debugging
 

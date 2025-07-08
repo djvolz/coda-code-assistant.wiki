@@ -31,6 +31,7 @@ Sessions are persistent conversations with AI that include:
 - Timestamps for each interaction
 - Metadata like tags and descriptions
 - Parent-child relationships for branched conversations
+- Tool usage history (when agent mode is enabled)
 
 ### Automatic Saving
 
@@ -39,6 +40,14 @@ Coda automatically saves your conversations:
 - Every message is saved in real-time
 - No manual saving required - just start chatting
 - Sessions are stored in `~/.cache/coda/sessions.db`
+- First-run detection shows helpful tips for new users
+
+### Session Indexing
+
+For improved performance, sessions are indexed by:
+- Name (for quick lookups)
+- Creation time (for sorting)
+- Full-text search across all messages
 
 ## Session Commands
 
@@ -70,7 +79,11 @@ Coda automatically saves your conversations:
 /s load 42
 
 # Load most recent session
-/s load  # Without arguments loads the latest
+/session last
+/s last
+
+# Resume from where you left off (also works with --resume flag)
+coda --resume
 ```
 
 ### Saving Sessions
@@ -117,8 +130,22 @@ Full-text search across all your conversations:
 /session delete old-session
 /s delete 123
 
+# Delete multiple sessions
+/session delete session1 session2 session3
+/s rm 123 456 789
+
 # Skip confirmation with -f flag
 /session delete old-session -f
+```
+
+### Renaming Sessions
+
+```bash
+# Rename current session
+/session rename "better-name"
+
+# Rename a specific session by ID
+/session rename 123 "new-name"
 ```
 
 ## Export Functionality

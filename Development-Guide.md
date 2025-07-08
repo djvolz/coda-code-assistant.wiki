@@ -45,11 +45,30 @@ git commit -m "type(scope): message"  # Conventional commit format
 ```
 coda/
 ├── __version__.py         # Version management (year.month.day.HHMM)
-├── cli/main.py           # CLI entry point and commands
+├── cli/
+│   ├── main.py           # CLI entry point
+│   ├── interactive.py    # Interactive mode implementation
+│   ├── command_registry.py  # Centralized command management
+│   └── shared/           # Shared commands and help
 ├── providers/
 │   ├── base.py          # Abstract provider interface
-│   └── oci_genai.py     # OCI GenAI implementation
-└── config.py            # Configuration management
+│   ├── oci_genai.py     # OCI GenAI implementation
+│   ├── litellm_provider.py  # LiteLLM integration
+│   ├── ollama_provider.py   # Ollama integration
+│   └── mock_provider.py  # Testing provider
+├── agents/               # Agent framework
+│   ├── agent.py         # Core agent implementation
+│   └── tool_adapter.py  # Tool integration
+├── tools/               # Tool system (MCP)
+│   ├── base.py         # Tool interfaces
+│   ├── file_tools.py   # File operations
+│   ├── git_tools.py    # Git integration
+│   └── web_tools.py    # Web tools
+├── session/             # Session management
+│   ├── manager.py      # Session operations
+│   └── database.py     # SQLite persistence
+├── themes.py           # UI theme system
+└── configuration.py    # Configuration management
 
 tests/                    # Comprehensive test suite
 scripts/                  # Utility scripts
@@ -93,12 +112,27 @@ async def get_models(provider: str) -> List[ModelInfo]:
 - Use pytest markers: `@pytest.mark.unit`, `@pytest.mark.integration`
 - Mock external services (OCI, APIs)
 - Aim for >80% coverage on new code
+- Use MockProvider for deterministic testing
 
 ```bash
 # Run specific test types
 pytest -m unit           # Unit tests only
 pytest -m integration    # Integration tests
 pytest --cov=coda       # With coverage
+make test               # Run all tests
+make test-cov           # Run with coverage report
+```
+
+### Using MockProvider
+
+For testing conversational features:
+
+```python
+from coda.providers.mock_provider import MockProvider
+
+# MockProvider returns deterministic responses
+provider = MockProvider()
+response = provider.chat_completion(messages=[...])
 ```
 
 ## Provider Implementation
@@ -197,15 +231,17 @@ Version format: `year.month.day.HHMM` (e.g., `2024.07.05.1430`)
 ## Current Development Status
 
 ✅ **Completed**:
-- OCI GenAI provider (30+ models)
-- Date-based versioning
-- Automated releases
-- CLI with streaming
+- Multi-provider support (OCI GenAI, LiteLLM, Ollama)
+- Agent Tools System with 12 built-in tools
+- Theme system with 11 color themes
+- Session management with auto-save and branching
+- Interactive CLI with prompt-toolkit
+- Date-based versioning and automated releases
 
-🚧 **Next Up** (Phase 2):
-- Abstract provider interface
-- LiteLLM integration
-- Ollama support
+🚧 **In Progress**:
+- Enhanced tool capabilities
+- Performance optimizations
+- Additional provider integrations
 
 See [Roadmap](https://github.com/djvolz/coda-code-assistant/blob/main/ROADMAP.md) for complete development phases.
 

@@ -56,9 +56,25 @@ autosave = true
 
 # UI settings
 [ui]
-theme = "default"
+theme = "default"  # Options: default, dark, light, minimal, vibrant, monokai_dark, monokai_light, dracula_dark, dracula_light, gruvbox_dark, gruvbox_light
 show_model_info = true
 show_token_usage = false
+show_thinking_indicator = true
+
+# Tool settings
+[tools]
+enabled = true
+filesystem_enabled = true
+git_enabled = true
+web_enabled = true
+system_enabled = true
+require_confirmation = false  # Ask before executing potentially dangerous operations
+
+# Agent settings
+[agent]
+enabled = true
+max_iterations = 10  # Maximum tool calls per conversation turn
+show_tool_calls = true  # Display tool usage in conversation
 
 # Generation parameters
 temperature = 0.7
@@ -142,12 +158,25 @@ database_path = "~/.cache/coda/sessions.db"
 theme = "default"
 show_model_info = true
 show_token_usage = false
+show_thinking_indicator = true
 prompt_style = "default"
 ```
 
-- **`theme`**: UI color theme ("default", "dark", "light")
+- **`theme`**: UI color theme. Available themes:
+  - `default` - Default balanced theme
+  - `dark` - Dark mode optimized for low light
+  - `light` - Light theme for bright environments
+  - `minimal` - Minimal colors for focused work
+  - `vibrant` - High contrast with vibrant colors
+  - `monokai_dark` - Monokai color scheme - dark variant
+  - `monokai_light` - Monokai color scheme - light variant
+  - `dracula_dark` - Dracula theme - dark variant
+  - `dracula_light` - Dracula theme - light variant
+  - `gruvbox_dark` - Gruvbox retro groove - dark variant
+  - `gruvbox_light` - Gruvbox retro groove - light variant
 - **`show_model_info`**: Display current model in prompt
 - **`show_token_usage`**: Show token usage statistics
+- **`show_thinking_indicator`**: Display animated indicator while AI is processing
 - **`prompt_style`**: Prompt appearance style
 
 ## Environment Variables

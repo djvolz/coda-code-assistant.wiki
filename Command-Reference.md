@@ -164,11 +164,23 @@ Manage Coda configuration.
 Change the color theme.
 
 ```bash
-/theme default
-/theme monokai
-/theme solarized
-/theme minimal
+/theme default       # Default balanced theme
+/theme dark          # Dark mode optimized for low light
+/theme light         # Light theme for bright environments
+/theme minimal       # Minimal colors for focused work
+/theme vibrant       # High contrast with vibrant colors
+/theme monokai_dark  # Monokai color scheme - dark variant
+/theme monokai_light # Monokai color scheme - light variant
+/theme dracula_dark  # Dracula theme - dark variant
+/theme dracula_light # Dracula theme - light variant
+/theme gruvbox_dark  # Gruvbox retro groove - dark variant
+/theme gruvbox_light # Gruvbox retro groove - light variant
+
+# List all available themes
+/theme list
 ```
+
+Aliases: `/t`
 
 ## Developer Commands
 
@@ -188,17 +200,46 @@ Show session statistics including token usage and costs.
 /stats
 ```
 
-## Tool Commands (MCP)
+## Tool Commands
 
 ### `/tools`
-Manage Model Context Protocol (MCP) tools.
+Manage AI tools and capabilities.
 
 ```bash
-/tools list        # List available tools
-/tools enable      # Enable specific tools
-/tools disable     # Disable specific tools
-/tools status      # Show tool status
+/tools              # Show tools overview and status
+/tools list         # List all available tools
+/tools list <category>  # List tools by category (filesystem, git, web, system)
+/tools info <tool>  # Show detailed information about a tool
+/tools enable <tool>    # Enable a specific tool
+/tools disable <tool>   # Disable a specific tool
+/tools categories   # Show all tool categories
+/tools status       # Show enabled/disabled status for all tools
 ```
+
+Example usage:
+```bash
+/tools list filesystem    # Show file operation tools
+/tools info read_file     # Get details about read_file tool
+/tools disable exec       # Disable command execution
+/tools categories         # See all categories
+```
+
+Available tool categories:
+- **filesystem**: File and directory operations (read, write, list, etc.)
+- **git**: Version control operations (status, diff, commit, etc.)
+- **web**: Internet tools (search, fetch content)
+- **system**: System operations (command execution, system info)
+
+### `/agent`
+Manage agent mode for tool-assisted conversations.
+
+```bash
+/agent on           # Enable agent mode with tools
+/agent off          # Disable agent mode
+/agent status       # Check agent mode status
+```
+
+When agent mode is enabled, the AI can automatically use tools to help answer your questions and perform tasks.
 
 ## Tips and Tricks
 
