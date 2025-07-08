@@ -29,6 +29,15 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 - **[[Release-Process]]** - How releases are managed
 - **[[Roadmap]]** - Project roadmap and future plans
 
+### Architecture Documentation
+- **[[architecture/Architecture-Overview|Architecture Overview]]** - High-level system architecture
+- **Module Architectures** (Coming Soon)
+  - CLI Module Architecture
+  - Agents Module Architecture  
+  - Providers Module Architecture
+  - Tools Module Architecture
+  - Session Module Architecture
+
 ### Technical Reference
 - **[[OCI-GenAI-Integration]]** - Oracle Cloud Infrastructure setup
 - **[[Configuration]]** - Detailed configuration options
