@@ -291,11 +291,11 @@ Based on implementation analysis:
 ## Next Steps
 
 For detailed information about specific modules, see:
-- [CLI Module Architecture](CLI-Module.md)
-- [Agents Module Architecture](Agents-Module.md)
-- [Providers Module Architecture](Providers-Module.md)
-- [Tools Module Architecture](Tools-Module.md)
-- [Session Module Architecture](Session-Module.md)
+- [CLI Architecture](Architecture-CLI.md)
+- [Agents Architecture](Architecture-Agents.md)
+- [Providers Architecture](Architecture-Providers.md)
+- [Tools Architecture](Architecture-Tools.md)
+- [Session Architecture](Architecture-Session.md)
 
 For integration documentation, see:
 - [Provider Integration Guide](integration/Provider-Integration.md)

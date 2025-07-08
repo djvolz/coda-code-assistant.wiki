@@ -32,11 +32,11 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 ### Architecture Documentation
 - **[[architecture/Architecture-Overview|Architecture Overview]]** - High-level system architecture
 - **Module Architectures**
-  - [[architecture/CLI-Module|CLI Module Architecture]]
-  - [[architecture/Agents-Module|Agents Module Architecture]]
-  - [[architecture/Providers-Module|Providers Module Architecture]]
-  - [[architecture/Tools-Module|Tools Module Architecture]]
-  - Session Module Architecture (Coming Soon)
+  - [[architecture/Architecture-CLI|CLI]]
+  - [[architecture/Architecture-Agents|Agents]]
+  - [[architecture/Architecture-Providers|Providers]]
+  - [[architecture/Architecture-Tools|Tools]]
+  - [[architecture/Architecture-Session|Session]] (Coming Soon)
 
 ### Technical Reference
 - **[[OCI-GenAI-Integration]]** - Oracle Cloud Infrastructure setup
