@@ -11,11 +11,11 @@
 
 ## Introduction
 
-Coda Wiki is a sophisticated command-line interface tool that provides interactive AI-powered assistance for software development tasks. This architecture documentation provides a comprehensive understanding of the system's design, components, and interactions based on analysis of the actual codebase.
+Coda Code Assistant is a sophisticated command-line interface tool that provides interactive AI-powered assistance for software development tasks. This architecture documentation provides a comprehensive understanding of the system's design, components, and interactions based on analysis of the actual codebase.
 
 ## System Overview
 
-Coda Wiki follows a modular architecture pattern with clear separation of concerns. The system is organized into distinct layers as found in the `coda/` directory structure:
+Coda Code Assistant follows a modular architecture pattern with clear separation of concerns. The system is organized into distinct layers as found in the `coda/` directory structure:
 
 ```mermaid
 graph TB
@@ -238,7 +238,7 @@ sequenceDiagram
 
 ## Deployment Architecture
 
-Coda Wiki is designed as a standalone CLI application with minimal external dependencies:
+Coda Code Assistant is designed as a standalone CLI application with minimal external dependencies:
 
 ```mermaid
 graph LR
