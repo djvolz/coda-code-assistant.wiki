@@ -32,10 +32,10 @@ Welcome to the Coda Code Assistant documentation! Coda is a multi-provider AI co
 ### Architecture Documentation
 - **[[architecture/Architecture-Overview|Architecture Overview]]** - High-level system architecture
 - **Module Architectures**
-  - [[architecture/modules/cli/CLI-Module|CLI Module Architecture]]
-  - [[architecture/modules/agents/Agents-Module|Agents Module Architecture]]
-  - [[architecture/modules/providers/Providers-Module|Providers Module Architecture]]
-  - [[architecture/modules/tools/Tools-Module|Tools Module Architecture]]
+  - [[architecture/CLI-Module|CLI Module Architecture]]
+  - [[architecture/Agents-Module|Agents Module Architecture]]
+  - [[architecture/Providers-Module|Providers Module Architecture]]
+  - [[architecture/Tools-Module|Tools Module Architecture]]
   - Session Module Architecture (Coming Soon)
 
 ### Technical Reference
