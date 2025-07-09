@@ -2,17 +2,17 @@
 
 ## Code References
 <!-- Primary files analyzed for this documentation -->
-- Primary implementation: [`coda/agents/agent.py`](https://github.com/djvolz/coda/blob/main/coda/agents/agent.py)
-- Tool decorator: [`coda/agents/decorators.py`](https://github.com/djvolz/coda/blob/main/coda/agents/decorators.py)
-- Function tools: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda/blob/main/coda/agents/function_tool.py)
-- MCP adapter: [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda/blob/main/coda/agents/tool_adapter.py)
-- Built-in tools: [`coda/agents/builtin_tools.py`](https://github.com/djvolz/coda/blob/main/coda/agents/builtin_tools.py)
-- Type definitions: [`coda/agents/types.py`](https://github.com/djvolz/coda/blob/main/coda/agents/types.py)
-- Tests: [`tests/test_agent.py`](https://github.com/djvolz/coda/blob/main/tests/test_agent.py), [`tests/test_tool_calling.py`](https://github.com/djvolz/coda/blob/main/tests/test_tool_calling.py)
+- Primary implementation: [`coda/agents/agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/agent.py)
+- Tool decorator: [`coda/agents/decorators.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/decorators.py)
+- Function tools: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/function_tool.py)
+- MCP adapter: [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/tool_adapter.py)
+- Built-in tools: [`coda/agents/builtin_tools.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/builtin_tools.py)
+- Type definitions: [`coda/agents/types.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/types.py)
+- Tests: [`tests/test_agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/test_agent.py), [`tests/test_tool_calling.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/test_tool_calling.py)
 
 ## Overview
 
-The Agents module provides an autonomous AI agent framework with tool-calling capabilities. It allows AI models to execute functions and interact with external systems through a unified interface. The main entry point is the `Agent` class in [`coda/agents/agent.py`](https://github.com/djvolz/coda/blob/main/coda/agents/agent.py).
+The Agents module provides an autonomous AI agent framework with tool-calling capabilities. It allows AI models to execute functions and interact with external systems through a unified interface. The main entry point is the `Agent` class in [`coda/agents/agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/agent.py).
 
 <!-- Line reference: Agent class spans lines 21-728 -->
 
@@ -32,7 +32,7 @@ coda/agents/
 ## Key Components
 
 ### Component 1: Agent Core
-**Location**: [`coda/agents/agent.py`](https://github.com/djvolz/coda/blob/main/coda/agents/agent.py)
+**Location**: [`coda/agents/agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/agent.py)
 
 **Purpose**: Main agent class that orchestrates AI conversations with tool execution
 
@@ -50,7 +50,7 @@ _handle_tool_calls(): lines 595-665
 -->
 
 ### Component 2: Tool Decorator
-**Location**: [`coda/agents/decorators.py`](https://github.com/djvolz/coda/blob/main/coda/agents/decorators.py)
+**Location**: [`coda/agents/decorators.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/decorators.py)
 
 **Purpose**: Decorator that marks functions as agent-callable tools
 
@@ -73,7 +73,7 @@ f._tool_description: line 26
 -->
 
 ### Component 3: FunctionTool
-**Location**: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda/blob/main/coda/agents/function_tool.py)
+**Location**: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/function_tool.py)
 
 **Purpose**: Wrapper that converts Python functions into tool specifications
 
@@ -90,7 +90,7 @@ _build_parameters(): lines 89-132
 -->
 
 ### Component 4: MCP Tool Adapter
-**Location**: [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda/blob/main/coda/agents/tool_adapter.py)
+**Location**: [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/tool_adapter.py)
 
 **Purpose**: Adapts MCP (Model Context Protocol) tools for use with agents
 
@@ -109,7 +109,7 @@ get_all_tools(): lines 83-94
 ### Design Patterns Used
 
 #### Decorator Pattern
-**Implementation**: [`coda/agents/decorators.py`](https://github.com/djvolz/coda/blob/main/coda/agents/decorators.py)
+**Implementation**: [`coda/agents/decorators.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/decorators.py)
 
 The `@tool` decorator adds metadata to functions:
 ```python
@@ -126,7 +126,7 @@ Example from builtin_tools.py: line 18
 -->
 
 #### Adapter Pattern
-**Implementation**: [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda/blob/main/coda/agents/tool_adapter.py)
+**Implementation**: [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/tool_adapter.py)
 
 Adapts MCP tools to the agent's FunctionTool interface:
 ```python
@@ -144,7 +144,7 @@ execute call: line 34
 -->
 
 #### Factory Pattern
-**Implementation**: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda/blob/main/coda/agents/function_tool.py)
+**Implementation**: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/function_tool.py)
 
 ```python
 @classmethod
@@ -224,19 +224,19 @@ classDiagram
     
     note for Agent "Defined in agent.py"
     note for FunctionTool "Defined in function_tool.py"
+```
 
 <!-- Line references:
 Agent class: agent.py lines 21-728
 FunctionTool class: function_tool.py lines 11-143
 -->
-```
 
 ## API Reference
 
 ### Public Functions
 
 #### `@tool` decorator
-**Location**: [`coda/agents/decorators.py`](https://github.com/djvolz/coda/blob/main/coda/agents/decorators.py)
+**Location**: [`coda/agents/decorators.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/decorators.py)
 
 <!-- Line reference: decorator defined at line 7 -->
 
@@ -254,7 +254,7 @@ def another_tool(): ...
 ### Public Classes
 
 #### `Agent`
-**Location**: [`coda/agents/agent.py`](https://github.com/djvolz/coda/blob/main/coda/agents/agent.py)
+**Location**: [`coda/agents/agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/agent.py)
 
 **Purpose**: Autonomous AI agent with tool-calling capabilities
 
@@ -286,7 +286,7 @@ as_tool: line 702
 -->
 
 #### `FunctionTool`
-**Location**: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda/blob/main/coda/agents/function_tool.py)
+**Location**: [`coda/agents/function_tool.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/function_tool.py)
 
 **Purpose**: Wrapper for Python functions with tool metadata
 
@@ -362,7 +362,7 @@ except Exception as e:
 <!-- Code reference: agent.py lines 649-656 -->
 
 ### Loop Detection
-**Implementation**: [`agent.py`](https://github.com/djvolz/coda/blob/main/coda/agents/agent.py)
+**Implementation**: [`agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/agent.py)
 
 Prevents infinite tool-calling loops by tracking call patterns and breaking after repeated sequences.
 
@@ -475,11 +475,11 @@ Parameter Types: function_tool.py line 127
 
 ### Source Files
 All files referenced in this document:
-- [`coda/agents/agent.py`](https://github.com/djvolz/coda/blob/main/coda/agents/agent.py)
-- [`coda/agents/decorators.py`](https://github.com/djvolz/coda/blob/main/coda/agents/decorators.py)
-- [`coda/agents/function_tool.py`](https://github.com/djvolz/coda/blob/main/coda/agents/function_tool.py)
-- [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda/blob/main/coda/agents/tool_adapter.py)
-- [`coda/agents/builtin_tools.py`](https://github.com/djvolz/coda/blob/main/coda/agents/builtin_tools.py)
-- [`coda/agents/types.py`](https://github.com/djvolz/coda/blob/main/coda/agents/types.py)
-- [`tests/test_agent.py`](https://github.com/djvolz/coda/blob/main/tests/test_agent.py)
-- [`tests/test_tool_calling.py`](https://github.com/djvolz/coda/blob/main/tests/test_tool_calling.py)
+- [`coda/agents/agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/agent.py)
+- [`coda/agents/decorators.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/decorators.py)
+- [`coda/agents/function_tool.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/function_tool.py)
+- [`coda/agents/tool_adapter.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/tool_adapter.py)
+- [`coda/agents/builtin_tools.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/builtin_tools.py)
+- [`coda/agents/types.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/agents/types.py)
+- [`tests/test_agent.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/test_agent.py)
+- [`tests/test_tool_calling.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/test_tool_calling.py)

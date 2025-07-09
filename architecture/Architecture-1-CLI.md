@@ -455,13 +455,13 @@ Emoji Rendering: theme_selector.py:23
 - [Session Module Architecture](Architecture-5-Session.md)
 
 ### Source Files
-<!-- All files referenced in this document -->
-- coda/cli/main.py
-- coda/cli/interactive_cli.py
-- coda/cli/command_registry.py
-- coda/cli/chat_session.py
-- coda/cli/provider_manager.py
-- coda/cli/shared/commands.py
-- coda/cli/shared/modes.py
-- tests/cli/test_interactive_cli.py
-- tests/cli/test_basic_commands.py
+All files referenced in this document:
+- [`coda/cli/main.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/main.py)
+- [`coda/cli/interactive_cli.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/interactive_cli.py)
+- [`coda/cli/command_registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/command_registry.py)
+- [`coda/cli/chat_session.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/chat_session.py)
+- [`coda/cli/provider_manager.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/provider_manager.py)
+- [`coda/cli/shared/commands.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/shared/commands.py)
+- [`coda/cli/shared/modes.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/shared/modes.py)
+- [`tests/cli/test_interactive_cli.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/cli/test_interactive_cli.py)
+- [`tests/cli/test_basic_commands.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/cli/test_basic_commands.py)

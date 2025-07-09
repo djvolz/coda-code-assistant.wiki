@@ -2,18 +2,18 @@
 
 ## Code References
 <!-- Primary files analyzed for this documentation -->
-- Primary implementation: [`coda/providers/base.py`](https://github.com/djvolz/coda/blob/main/coda/providers/base.py)
-- Registry system: [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
-- LiteLLM provider: [`coda/providers/litellm_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/litellm_provider.py)
-- Ollama provider: [`coda/providers/ollama_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/ollama_provider.py)
-- OCI GenAI provider: [`coda/providers/oci_genai.py`](https://github.com/djvolz/coda/blob/main/coda/providers/oci_genai.py)
-- Mock provider: [`coda/providers/mock_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/mock_provider.py)
-- Utilities: [`coda/providers/utils.py`](https://github.com/djvolz/coda/blob/main/coda/providers/utils.py)
-- Tests: [`tests/unit/test_providers.py`](https://github.com/djvolz/coda/blob/main/tests/unit/test_providers.py), [`tests/providers/`](https://github.com/djvolz/coda/tree/main/tests/providers/)
+- Primary implementation: [`coda/providers/base.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/base.py)
+- Registry system: [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
+- LiteLLM provider: [`coda/providers/litellm_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/litellm_provider.py)
+- Ollama provider: [`coda/providers/ollama_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/ollama_provider.py)
+- OCI GenAI provider: [`coda/providers/oci_genai.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/oci_genai.py)
+- Mock provider: [`coda/providers/mock_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/mock_provider.py)
+- Utilities: [`coda/providers/utils.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/utils.py)
+- Tests: [`tests/unit/test_providers.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/unit/test_providers.py), [`tests/providers/`](https://github.com/djvolz/coda-code-assistant/tree/main/tests/providers/)
 
 ## Overview
 
-The Providers module abstracts different AI model providers behind a common interface, allowing Coda Code Assistant to work with multiple LLM backends. The module implements a provider registry system with factory pattern for consistent provider creation and management. The base interface is defined in [`coda/providers/base.py`](https://github.com/djvolz/coda/blob/main/coda/providers/base.py).
+The Providers module abstracts different AI model providers behind a common interface, allowing Coda Code Assistant to work with multiple LLM backends. The module implements a provider registry system with factory pattern for consistent provider creation and management. The base interface is defined in [`coda/providers/base.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/base.py).
 
 <!-- Line reference: BaseProvider class in lines 94-231 -->
 
@@ -34,7 +34,7 @@ coda/providers/
 ## Key Components
 
 ### Component 1: Base Provider Interface
-**Location**: [`coda/providers/base.py`](https://github.com/djvolz/coda/blob/main/coda/providers/base.py)
+**Location**: [`coda/providers/base.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/base.py)
 
 **Purpose**: Defines the abstract interface all providers must implement
 
@@ -57,7 +57,7 @@ list_models(): lines 156-163
 -->
 
 ### Component 2: Provider Registry
-**Location**: [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
+**Location**: [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
 
 **Purpose**: Manages provider registration and instance caching
 
@@ -74,7 +74,7 @@ Cache key generation: lines 75-99
 -->
 
 ### Component 3: Provider Factory
-**Location**: [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
+**Location**: [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
 
 **Purpose**: Creates provider instances with merged configuration
 
@@ -89,7 +89,7 @@ create(): lines 136-164
 -->
 
 ### Component 4: Data Models
-**Location**: [`coda/providers/base.py`](https://github.com/djvolz/coda/blob/main/coda/providers/base.py)
+**Location**: [`coda/providers/base.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/base.py)
 
 **Purpose**: Common data structures for provider communication
 
@@ -114,7 +114,7 @@ ChatCompletionChunk: lines 75-91
 ### Design Patterns Used
 
 #### Abstract Factory Pattern
-**Implementation**: [`coda/providers/base.py`](https://github.com/djvolz/coda/blob/main/coda/providers/base.py) and [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
+**Implementation**: [`coda/providers/base.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/base.py) and [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
 
 ```python
 class BaseProvider(ABC):
@@ -132,7 +132,7 @@ achat method: line 132
 -->
 
 #### Registry Pattern
-**Implementation**: [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
+**Implementation**: [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
 
 ```python
 class ProviderRegistry:
@@ -156,7 +156,7 @@ provider assignment: line 35
 -->
 
 #### Singleton Pattern with Caching
-**Implementation**: [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
+**Implementation**: [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
 
 ```python
 # Generate cache key from config
@@ -204,7 +204,7 @@ sequenceDiagram
 ### Provider Implementations
 
 #### LiteLLM Provider
-**Location**: [`coda/providers/litellm_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/litellm_provider.py)
+**Location**: [`coda/providers/litellm_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/litellm_provider.py)
 
 **Features**:
 - Gateway to 100+ LLM providers
@@ -220,7 +220,7 @@ Tool support: lines 127-135
 -->
 
 #### Ollama Provider  
-**Location**: [`coda/providers/ollama_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/ollama_provider.py)
+**Location**: [`coda/providers/ollama_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/ollama_provider.py)
 
 **Features**:
 - Local model execution
@@ -237,7 +237,7 @@ Streaming parser: lines 136-159
 -->
 
 #### OCI GenAI Provider
-**Location**: [`coda/providers/oci_genai.py`](https://github.com/djvolz/coda/blob/main/coda/providers/oci_genai.py)
+**Location**: [`coda/providers/oci_genai.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/oci_genai.py)
 
 **Features**:
 - Oracle Cloud integration
@@ -254,7 +254,7 @@ Tool calling: lines 439-492
 -->
 
 #### Mock Provider
-**Location**: [`coda/providers/mock_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/mock_provider.py)
+**Location**: [`coda/providers/mock_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/mock_provider.py)
 
 **Features**:
 - Testing and development
@@ -273,7 +273,7 @@ Configurations: lines 38-85
 ## Configuration
 
 **Config File**: `~/.config/coda/config.toml`
-**Config Class**: [`coda/configuration.py:CodaConfig`](https://github.com/djvolz/coda/blob/main/coda/configuration.py)
+**Config Class**: [`coda/configuration.py:CodaConfig`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/configuration.py)
 
 ### Configuration Hierarchy
 1. Method parameters (highest priority)
@@ -442,12 +442,12 @@ async for chunk in provider.achat_stream(messages):
 
 ### Source Files
 All files referenced in this document:
-- [`coda/providers/base.py`](https://github.com/djvolz/coda/blob/main/coda/providers/base.py)
-- [`coda/providers/registry.py`](https://github.com/djvolz/coda/blob/main/coda/providers/registry.py)
-- [`coda/providers/litellm_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/litellm_provider.py)
-- [`coda/providers/ollama_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/ollama_provider.py)
-- [`coda/providers/oci_genai.py`](https://github.com/djvolz/coda/blob/main/coda/providers/oci_genai.py)
-- [`coda/providers/mock_provider.py`](https://github.com/djvolz/coda/blob/main/coda/providers/mock_provider.py)
-- [`coda/providers/utils.py`](https://github.com/djvolz/coda/blob/main/coda/providers/utils.py)
-- [`tests/unit/test_providers.py`](https://github.com/djvolz/coda/blob/main/tests/unit/test_providers.py)
-- [`tests/providers/`](https://github.com/djvolz/coda/tree/main/tests/providers/)
+- [`coda/providers/base.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/base.py)
+- [`coda/providers/registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/registry.py)
+- [`coda/providers/litellm_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/litellm_provider.py)
+- [`coda/providers/ollama_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/ollama_provider.py)
+- [`coda/providers/oci_genai.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/oci_genai.py)
+- [`coda/providers/mock_provider.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/mock_provider.py)
+- [`coda/providers/utils.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/providers/utils.py)
+- [`tests/unit/test_providers.py`](https://github.com/djvolz/coda-code-assistant/blob/main/tests/unit/test_providers.py)
+- [`tests/providers/`](https://github.com/djvolz/coda-code-assistant/tree/main/tests/providers/)
