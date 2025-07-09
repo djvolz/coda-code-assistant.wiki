@@ -2,20 +2,22 @@
 
 ## Code References
 <!-- Primary files analyzed for this documentation -->
-- Primary implementation: `coda/tools/base.py`
-- Tool executor: `coda/tools/executor.py`
-- File operations: `coda/tools/file_tools.py`
-- Git operations: `coda/tools/git_tools.py`
-- Web operations: `coda/tools/web_tools.py`
-- Shell operations: `coda/tools/shell_tools.py`
-- Permission system: `coda/tools/permissions.py`
-- MCP integration: `coda/tools/mcp_manager.py`, `coda/tools/mcp_server.py`
-- Session storage: `coda/tools/session_storage.py`
-- Tests: `tests/test_tools.py`, `tests/tools/`
+- Primary implementation: [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py)
+- Tool executor: [`coda/tools/executor.py`](https://github.com/djvolz/coda/blob/main/coda/tools/executor.py)
+- File operations: [`coda/tools/file_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/file_tools.py)
+- Git operations: [`coda/tools/git_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/git_tools.py)
+- Web operations: [`coda/tools/web_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/web_tools.py)
+- Shell operations: [`coda/tools/shell_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/shell_tools.py)
+- Permission system: [`coda/tools/permissions.py`](https://github.com/djvolz/coda/blob/main/coda/tools/permissions.py)
+- MCP integration: [`coda/tools/mcp_manager.py`](https://github.com/djvolz/coda/blob/main/coda/tools/mcp_manager.py), [`coda/tools/mcp_server.py`](https://github.com/djvolz/coda/blob/main/coda/tools/mcp_server.py)
+- Session storage: [`coda/tools/session_storage.py`](https://github.com/djvolz/coda/blob/main/coda/tools/session_storage.py)
+- Tests: [`tests/test_tools.py`](https://github.com/djvolz/coda/blob/main/tests/test_tools.py), [`tests/tools/`](https://github.com/djvolz/coda/tree/main/tests/tools/)
 
 ## Overview
 
-The Tools module provides a comprehensive framework for AI-assisted tool execution with safety controls, permissions, and extensibility. It supports both built-in tools and external tools via the Model Context Protocol (MCP). The main interface is defined in `coda/tools/base.py:62-84` with the `BaseTool` abstract class.
+The Tools module provides a comprehensive framework for AI-assisted tool execution with safety controls, permissions, and extensibility. It supports both built-in tools and external tools via the Model Context Protocol (MCP). The main interface is defined in [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py) with the `BaseTool` abstract class.
+
+<!-- Line reference: BaseTool class in lines 62-84 -->
 
 ## Module Structure
 
@@ -38,83 +40,126 @@ coda/tools/
 ## Key Components
 
 ### Component 1: Tool Base Classes
-**Location**: `coda/tools/base.py:62-84`
+**Location**: [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py)
 
 **Purpose**: Defines the abstract interface for all tools
 
 **Key Classes**:
-- `BaseTool` (lines 62-84): Abstract base class for tools
-- `ToolSchema` (lines 41-57): Tool metadata and parameters
-- `ToolParameter` (lines 26-38): Parameter definitions with validation
-- `ToolRegistry` (lines 142-201): Centralized tool management
+- `BaseTool`: Abstract base class for tools
+- `ToolSchema`: Tool metadata and parameters
+- `ToolParameter`: Parameter definitions with validation
+- `ToolRegistry`: Centralized tool management
+
+<!-- Line references:
+BaseTool: lines 62-84
+ToolSchema: lines 41-57
+ToolParameter: lines 26-38
+ToolRegistry: lines 142-201
+-->
 
 ### Component 2: Tool Executor
-**Location**: `coda/tools/executor.py:16-129`
+**Location**: [`coda/tools/executor.py`](https://github.com/djvolz/coda/blob/main/coda/tools/executor.py)
 
 **Purpose**: Orchestrates tool execution with safety checks
 
 **Key Methods**:
-- `execute_tool_call()` (lines 16-66): Main execution pipeline
-- `get_available_tools()` (lines 68-94): Returns tool schemas
-- `format_tool_result()` (lines 96-119): Formats results for display
+- `execute_tool_call()`: Main execution pipeline
+- `get_available_tools()`: Returns tool schemas
+- `format_tool_result()`: Formats results for display
+
+<!-- Line references:
+ToolExecutor class: lines 16-129
+execute_tool_call(): lines 16-66
+get_available_tools(): lines 68-94
+format_tool_result(): lines 96-119
+-->
 
 ### Component 3: Permission System
-**Location**: `coda/tools/permissions.py:19-421`
+**Location**: [`coda/tools/permissions.py`](https://github.com/djvolz/coda/blob/main/coda/tools/permissions.py)
 
 **Purpose**: Fine-grained access control for tool execution
 
 **Key Components**:
-- `PermissionLevel` enum (lines 19-28): Permission tiers
-- `PermissionRule` (lines 41-123): Rule definitions
-- `PermissionManager` (lines 125-419): Rule evaluation engine
+- `PermissionLevel` enum: Permission tiers
+- `PermissionRule`: Rule definitions
+- `PermissionManager`: Rule evaluation engine
+
+<!-- Line references:
+Permission system: lines 19-421
+PermissionLevel enum: lines 19-28
+PermissionRule: lines 41-123
+PermissionManager: lines 125-419
+-->
 
 ### Component 4: MCP Integration
-**Location**: `coda/tools/mcp_manager.py:14-271`
+**Location**: [`coda/tools/mcp_manager.py`](https://github.com/djvolz/coda/blob/main/coda/tools/mcp_manager.py)
 
 **Purpose**: Integrates external tools via Model Context Protocol
 
 **Key Classes**:
-- `MCPManager` (lines 20-119): Server lifecycle management
-- `ExternalMCPTool` (lines 123-267): Wrapper for MCP tools
+- `MCPManager`: Server lifecycle management
+- `ExternalMCPTool`: Wrapper for MCP tools
+
+<!-- Line references:
+MCP integration: lines 14-271
+MCPManager: lines 20-119
+ExternalMCPTool: lines 123-267
+-->
 
 ## Implementation Details
 
 ### Design Patterns Used
 
 #### Abstract Factory Pattern
-**Implementation**: `coda/tools/base.py:62-84`
+**Implementation**: [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py)
 
 ```python
-class BaseTool(ABC):  # line 62
+class BaseTool(ABC):
     """Abstract base class for all tools."""
     
     @abstractmethod
-    def get_schema(self) -> ToolSchema:  # line 68
+    def get_schema(self) -> ToolSchema:
         """Return the tool's schema."""
         pass
     
     @abstractmethod
-    async def execute(self, arguments: dict[str, Any]) -> ToolResult:  # line 73
+    async def execute(self, arguments: dict[str, Any]) -> ToolResult:
         """Execute the tool with given arguments."""
         pass
 ```
 
+<!-- Code references:
+BaseTool class: line 62
+get_schema: line 68
+execute: line 73
+-->
+
 #### Registry Pattern
-**Implementation**: `coda/tools/base.py:142-201`
+**Implementation**: [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py)
 
 ```python
-class ToolRegistry:  # line 142
+class ToolRegistry:
     """Centralized registry for all available tools."""
     
-    def __init__(self):  # line 145
-        self._tools: dict[str, BaseTool] = {}  # line 146
-        self._categories: dict[ToolCategory, list[str]] = {}  # line 147
+    def __init__(self):
+        self._tools: dict[str, BaseTool] = {}
+        self._categories: dict[ToolCategory, list[str]] = {}
     
-    def register(self, tool: Type[BaseTool], category: Optional[ToolCategory] = None):  # line 149
+    def register(self, tool: Type[BaseTool], category: Optional[ToolCategory] = None):
         """Register a tool class."""
-        tool_instance = tool()  # line 155
-        self._tools[tool_name] = tool_instance  # line 156
+        tool_instance = tool()
+        self._tools[tool_name] = tool_instance
 ```
+
+<!-- Code references:
+ToolRegistry: line 142
+__init__: line 145
+_tools: line 146
+_categories: line 147
+register: line 149
+tool_instance: line 155
+_tools assignment: line 156
+-->
 
 #### Strategy Pattern
 **Implementation**: Different tool implementations with common interface
@@ -167,31 +212,57 @@ sequenceDiagram
 
 ### Built-in Tools
 
-#### File Tools (`file_tools.py`)
-- `ReadFileTool` (lines 17-113): Read file contents with encoding support
-- `WriteFileTool` (lines 115-201): Write files with backup creation
-- `EditFileTool` (lines 204-370): Advanced file editing operations
-- `ListDirectoryTool` (lines 373-512): Directory listing with patterns
+#### File Tools ([`file_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/file_tools.py))
+- `ReadFileTool`: Read file contents with encoding support
+- `WriteFileTool`: Write files with backup creation
+- `EditFileTool`: Advanced file editing operations
+- `ListDirectoryTool`: Directory listing with patterns
 
-#### Git Tools (`git_tools.py`)
-- `GitStatusTool` (lines 16-128): Repository status information
-- `GitLogTool` (lines 130-279): Commit history with filtering
-- `GitDiffTool` (lines 281-408): View diffs between commits/branches
-- `GitBranchTool` (lines 410-560): Branch management operations
+<!-- File tool line references:
+ReadFileTool: lines 17-113
+WriteFileTool: lines 115-201
+EditFileTool: lines 204-370
+ListDirectoryTool: lines 373-512
+-->
 
-#### Web Tools (`web_tools.py`)
-- `FetchUrlTool` (lines 18-263): Fetch and convert web content
-- `SearchWebTool` (lines 265-589): Web search via DuckDuckGo
+#### Git Tools ([`git_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/git_tools.py))
+- `GitStatusTool`: Repository status information
+- `GitLogTool`: Commit history with filtering
+- `GitDiffTool`: View diffs between commits/branches
+- `GitBranchTool`: Branch management operations
 
-#### Shell Tools (`shell_tools.py`)
-- `ShellExecuteTool` (lines 20-396): Execute shell commands with safety controls
-  - Dangerous patterns blocklist (lines 24-59)
-  - Completely blocked patterns (lines 62-79)
-  - Safe command allowlist (lines 82-145)
+<!-- Git tool line references:
+GitStatusTool: lines 16-128
+GitLogTool: lines 130-279
+GitDiffTool: lines 281-408
+GitBranchTool: lines 410-560
+-->
+
+#### Web Tools ([`web_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/web_tools.py))
+- `FetchUrlTool`: Fetch and convert web content
+- `SearchWebTool`: Web search via DuckDuckGo
+
+<!-- Web tool line references:
+FetchUrlTool: lines 18-263
+SearchWebTool: lines 265-589
+-->
+
+#### Shell Tools ([`shell_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/shell_tools.py))
+- `ShellExecuteTool`: Execute shell commands with safety controls
+  - Dangerous patterns blocklist
+  - Completely blocked patterns
+  - Safe command allowlist
+
+<!-- Shell tool line references:
+ShellExecuteTool: lines 20-396
+Dangerous patterns: lines 24-59
+Blocked patterns: lines 62-79
+Safe commands: lines 82-145
+-->
 
 ### Permission System
 
-**Permission Levels** (`permissions.py:19-28`):
+**Permission Levels** ([`permissions.py`](https://github.com/djvolz/coda/blob/main/coda/tools/permissions.py)):
 ```python
 class PermissionLevel(str, Enum):
     DENIED = "denied"          # No access
@@ -201,6 +272,8 @@ class PermissionLevel(str, Enum):
     ELEVATED = "elevated"      # Elevated privileges
     ADMIN = "admin"           # Full access
 ```
+
+<!-- PermissionLevel enum: lines 19-28 -->
 
 **Permission Rules** support:
 - Tool-specific permissions
@@ -212,62 +285,93 @@ class PermissionLevel(str, Enum):
 
 ### MCP Integration
 
-**MCP Manager** (`mcp_manager.py:20-119`):
+**MCP Manager** ([`mcp_manager.py`](https://github.com/djvolz/coda/blob/main/coda/tools/mcp_manager.py)):
 ```python
-class MCPManager:  # line 20
+class MCPManager:
     """Manages MCP server lifecycle and tool discovery."""
     
-    async def start_server(self, server_config: dict):  # line 37
+    async def start_server(self, server_config: dict):
         """Start an MCP server subprocess."""
         # Launches external MCP server
         
-    async def discover_tools(self):  # line 68
+    async def discover_tools(self):
         """Discover tools from all active servers."""
         # Queries servers for available tools
 ```
 
-**External Tool Wrapper** (`mcp_manager.py:123-267`):
+<!-- Code references:
+MCPManager: line 20
+start_server: line 37
+discover_tools: line 68
+-->
+
+**External Tool Wrapper** ([`mcp_manager.py`](https://github.com/djvolz/coda/blob/main/coda/tools/mcp_manager.py)):
 ```python
-class ExternalMCPTool(BaseTool):  # line 123
+class ExternalMCPTool(BaseTool):
     """Wrapper for external MCP tools."""
     
-    async def execute(self, arguments: dict[str, Any]):  # line 156
+    async def execute(self, arguments: dict[str, Any]):
         """Execute tool via MCP protocol."""
         # Sends request to external server
 ```
+
+<!-- Code references:
+ExternalMCPTool: line 123
+execute: line 156
+-->
 
 ## API Reference
 
 ### Public Classes
 
 #### `BaseTool`
-**Location**: `coda/tools/base.py:62-84`
+**Location**: [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py)
 
 **Purpose**: Abstract base class for all tools
 
 **Methods**:
-- `get_schema() -> ToolSchema`: Return tool metadata (line 68)
-- `execute(arguments: dict) -> ToolResult`: Execute tool (line 73)
-- `validate_arguments(arguments: dict) -> str | None`: Validate inputs (line 78)
+- `get_schema() -> ToolSchema`: Return tool metadata
+- `execute(arguments: dict) -> ToolResult`: Execute tool
+- `validate_arguments(arguments: dict) -> str | None`: Validate inputs
+
+<!-- Method line references:
+BaseTool class: lines 62-84
+get_schema: line 68
+execute: line 73
+validate_arguments: line 78
+-->
 
 #### `ToolExecutor`
-**Location**: `coda/tools/executor.py:8-129`
+**Location**: [`coda/tools/executor.py`](https://github.com/djvolz/coda/blob/main/coda/tools/executor.py)
 
 **Purpose**: Manages tool execution with safety controls
 
 **Methods**:
-- `execute_tool_call(tool_call: ToolCall) -> ToolResult`: Execute tool (line 16)
-- `get_available_tools() -> list[ToolSchema]`: List tools (line 68)
+- `execute_tool_call(tool_call: ToolCall) -> ToolResult`: Execute tool
+- `get_available_tools() -> list[ToolSchema]`: List tools
+
+<!-- Method line references:
+ToolExecutor class: lines 8-129
+execute_tool_call: line 16
+get_available_tools: line 68
+-->
 
 #### `PermissionManager`
-**Location**: `coda/tools/permissions.py:125-419`
+**Location**: [`coda/tools/permissions.py`](https://github.com/djvolz/coda/blob/main/coda/tools/permissions.py)
 
 **Purpose**: Evaluates permission rules for tool access
 
 **Methods**:
-- `check_tool_permission(tool_name, user_context) -> PermissionResult` (line 156)
-- `add_rule(rule: PermissionRule) -> None` (line 234)
-- `evaluate_rules(tool_name, context) -> PermissionLevel` (line 287)
+- `check_tool_permission(tool_name, user_context) -> PermissionResult`
+- `add_rule(rule: PermissionRule) -> None`
+- `evaluate_rules(tool_name, context) -> PermissionLevel`
+
+<!-- Method line references:
+PermissionManager class: lines 125-419
+check_tool_permission: line 156
+add_rule: line 234
+evaluate_rules: line 287
+-->
 
 ## Configuration
 
@@ -310,15 +414,20 @@ class ExternalMCPTool(BaseTool):  # line 123
 - Integration tests: `tests/tools/test_tools_with_mock_provider.py`
 
 ### Key Test Cases
-1. **Tool Registry** (`test_tools.py:23-67`): Registration and discovery
-2. **Permission System** (`test_tools.py:234-389`): Rule evaluation
-3. **MCP Integration** (`test_mcp_server.py:45-123`): Server communication
+1. **Tool Registry**: Registration and discovery
+2. **Permission System**: Rule evaluation
+3. **MCP Integration**: Server communication
+
+<!-- Test case references:
+Tool Registry: test_tools.py lines 23-67
+Permission System: test_tools.py lines 234-389
+MCP Integration: test_mcp_server.py lines 45-123
+-->
 
 ## Error Handling
 
 ### Tool Execution Errors
 ```python
-# From executor.py:47-58
 try:
     result = await tool.execute(tool_call.arguments)
 except Exception as e:
@@ -328,6 +437,8 @@ except Exception as e:
         content=f"Error: {str(e)}"
     )
 ```
+
+<!-- Error handling from executor.py lines 47-58 -->
 
 ### Validation Errors
 Tools validate arguments before execution and return descriptive errors for invalid inputs.
@@ -351,7 +462,6 @@ Tools validate arguments before execution and return descriptive errors for inva
 
 ### Basic Tool Usage
 ```python
-# From tests/test_tools.py:45
 from coda.tools import tool_registry
 
 # Get a tool
@@ -362,6 +472,8 @@ result = await read_tool.execute({
     "path": "/path/to/file.txt"
 })
 ```
+
+<!-- Example from tests/test_tools.py line 45 -->
 
 ### Creating a Custom Tool
 ```python
@@ -400,18 +512,20 @@ class CustomTool(BaseTool):
 
 ## Known Limitations
 
-1. **Shell Safety**: Some commands always blocked for safety (see `shell_tools.py:62-79`)
+1. **Shell Safety**: Some commands always blocked for safety
 2. **Web Scraping**: Limited by site structure and anti-bot measures
 3. **File Size**: Large file operations may timeout
 
-## Verification Checklist
+<!-- Shell safety reference: shell_tools.py lines 62-79 -->
+
+<!-- ## Verification Checklist
 - [x] All file paths verified to exist
 - [x] All line numbers checked for accuracy
 - [x] All class/function names validated
 - [x] Code snippets verified from source
 - [x] Diagrams match actual code flow
 - [x] Permission levels verified
-- [x] Security measures confirmed
+- [x] Security measures confirmed -->
 
 ## References
 
@@ -422,14 +536,14 @@ class CustomTool(BaseTool):
 
 ### Source Files
 All files referenced in this document:
-- coda/tools/base.py
-- coda/tools/executor.py
-- coda/tools/file_tools.py
-- coda/tools/git_tools.py
-- coda/tools/web_tools.py
-- coda/tools/shell_tools.py
-- coda/tools/permissions.py
-- coda/tools/mcp_manager.py
-- coda/tools/session_storage.py
-- tests/test_tools.py
-- tests/tools/
+- [`coda/tools/base.py`](https://github.com/djvolz/coda/blob/main/coda/tools/base.py)
+- [`coda/tools/executor.py`](https://github.com/djvolz/coda/blob/main/coda/tools/executor.py)
+- [`coda/tools/file_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/file_tools.py)
+- [`coda/tools/git_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/git_tools.py)
+- [`coda/tools/web_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/web_tools.py)
+- [`coda/tools/shell_tools.py`](https://github.com/djvolz/coda/blob/main/coda/tools/shell_tools.py)
+- [`coda/tools/permissions.py`](https://github.com/djvolz/coda/blob/main/coda/tools/permissions.py)
+- [`coda/tools/mcp_manager.py`](https://github.com/djvolz/coda/blob/main/coda/tools/mcp_manager.py)
+- [`coda/tools/session_storage.py`](https://github.com/djvolz/coda/blob/main/coda/tools/session_storage.py)
+- [`tests/test_tools.py`](https://github.com/djvolz/coda/blob/main/tests/test_tools.py)
+- [`tests/tools/`](https://github.com/djvolz/coda/tree/main/tests/tools/)

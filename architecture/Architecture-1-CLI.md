@@ -2,36 +2,40 @@
 
 ## Code References
 <!-- Primary files analyzed for this documentation -->
-- Primary implementation: `coda/cli/main.py`
-- Interactive mode: `coda/cli/interactive_cli.py`, `coda/cli/interactive.py`
-- Command registry: `coda/cli/command_registry.py`
-- Chat session: `coda/cli/chat_session.py`
-- Provider management: `coda/cli/provider_manager.py`
-- Tests: `tests/cli/`
-- Shared components: `coda/cli/shared/`
+- Primary implementation: [`coda/cli/main.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/main.py)
+- Interactive mode: [`coda/cli/interactive_cli.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/interactive_cli.py), [`coda/cli/interactive.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/interactive.py)
+- Command registry: [`coda/cli/command_registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/command_registry.py)
+- Chat session: [`coda/cli/chat_session.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/chat_session.py)
+- Provider management: [`coda/cli/provider_manager.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/provider_manager.py)
+- Tests: [`tests/cli/`](https://github.com/djvolz/coda-code-assistant/tree/main/tests/cli)
+- Shared components: [`coda/cli/shared/`](https://github.com/djvolz/coda-code-assistant/tree/main/coda/cli/shared)
 
 ## Overview
 
-The CLI module is responsible for the command-line interface of Coda Code Assistant. It provides both a basic mode for simple interactions and a rich interactive mode with auto-completion, themes, and advanced features. The main entry point is the `main()` function in `coda/cli/main.py:25-89`.
+The CLI module is responsible for the command-line interface of Coda Code Assistant. It provides both a basic mode for simple interactions and a rich interactive mode with auto-completion, themes, and advanced features. The main entry point is the `main()` function in [`coda/cli/main.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/main.py).
+
+<!-- Line references for maintainers:
+main() function: coda/cli/main.py:25-89
+-->
 
 ## Module Structure
 
 ```
 coda/cli/
 ├── __init__.py              # Module initialization
-├── main.py                  # Entry point and basic mode (verified)
-├── interactive.py           # Interactive mode runner (verified)
-├── interactive_cli.py       # Interactive CLI implementation (verified)
-├── chat_session.py          # Chat session management (verified)
-├── command_registry.py      # Command definitions (verified)
-├── provider_manager.py      # Provider initialization (verified)
-├── error_handler.py         # Error handling (verified)
-├── basic_commands.py        # Basic mode commands (verified)
-├── agent_chat.py            # Agent integration (verified)
-├── model_selector.py        # Model selection UI (verified)
-├── theme_selector.py        # Theme selection UI (verified)
-├── tool_chat.py            # Tool chat integration (verified)
-└── shared/                  # Shared components (verified)
+├── main.py                  # Entry point and basic mode
+├── interactive.py           # Interactive mode runner
+├── interactive_cli.py       # Interactive CLI implementation
+├── chat_session.py          # Chat session management
+├── command_registry.py      # Command definitions
+├── provider_manager.py      # Provider initialization
+├── error_handler.py         # Error handling
+├── basic_commands.py        # Basic mode commands
+├── agent_chat.py            # Agent integration
+├── model_selector.py        # Model selection UI
+├── theme_selector.py        # Theme selection UI
+├── tool_chat.py            # Tool chat integration
+└── shared/                  # Shared components
     ├── commands.py          # Command handler base
     ├── help.py             # Help formatting
     └── modes.py            # Developer modes
@@ -40,84 +44,126 @@ coda/cli/
 ## Key Components
 
 ### Component 1: Entry Point
-**Location**: `coda/cli/main.py:25-89`
+**Location**: [`coda/cli/main.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/main.py)
 
 **Purpose**: Main entry point that determines CLI mode and initializes the application
 
 **Key Functions**:
-- `main()` (lines 25-89): Click command that handles CLI arguments and mode selection
-- `run_basic_mode()` (lines 91-138): Executes basic CLI mode without prompt-toolkit
-- `show_welcome_banner()` (lines 140-153): Displays welcome message with version info
+- `main()`: Click command that handles CLI arguments and mode selection
+- `run_basic_mode()`: Executes basic CLI mode without prompt-toolkit
+- `show_welcome_banner()`: Displays welcome message with version info
+
+<!-- Line references:
+main(): lines 25-89
+run_basic_mode(): lines 91-138
+show_welcome_banner(): lines 140-153
+-->
 
 ### Component 2: Command Registry
-**Location**: `coda/cli/command_registry.py:64-346`
+**Location**: [`coda/cli/command_registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/command_registry.py)
 
 **Purpose**: Centralized registry of all CLI commands with metadata and autocomplete support
 
 **Key Classes**:
-- `CommandType` (lines 8-14): Enum defining command categories
-- `CommandDefinition` (lines 17-41): Dataclass for command metadata
-- `CommandRegistry` (lines 64-346): Central registry managing all commands
+- `CommandType`: Enum defining command categories
+- `CommandDefinition`: Dataclass for command metadata
+- `CommandRegistry`: Central registry managing all commands
+
+<!-- Line references:
+CommandType: lines 8-14
+CommandDefinition: lines 17-41
+CommandRegistry: lines 64-346
+-->
 
 ### Component 3: Interactive CLI
-**Location**: `coda/cli/interactive_cli.py:144-656`
+**Location**: [`coda/cli/interactive_cli.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/interactive_cli.py)
 
 **Purpose**: Rich interactive interface with prompt-toolkit integration
 
 **Key Classes**:
-- `SlashCommand` (lines 23-31): Command representation
-- `SlashCommandCompleter` (lines 33-110): Auto-completion provider
-- `InteractiveCLI` (lines 144-656): Main interactive CLI implementation
+- `SlashCommand`: Command representation
+- `SlashCommandCompleter`: Auto-completion provider
+- `InteractiveCLI`: Main interactive CLI implementation
+
+<!-- Line references:
+SlashCommand: lines 23-31
+SlashCommandCompleter: lines 33-110
+InteractiveCLI: lines 144-656
+-->
 
 ### Component 4: Chat Session
-**Location**: `coda/cli/chat_session.py:22-219`
+**Location**: [`coda/cli/chat_session.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/chat_session.py)
 
 **Purpose**: Manages conversation flow for both basic and interactive modes
 
 **Key Methods**:
-- `stream_response()` (lines 56-114): Handles streaming AI responses
-- `run_one_shot()` (lines 121-153): Single prompt execution
-- `run_interactive()` (lines 154-219): Interactive chat loop
+- `stream_response()`: Handles streaming AI responses
+- `run_one_shot()`: Single prompt execution
+- `run_interactive()`: Interactive chat loop
+
+<!-- Line references:
+ChatSession class: lines 22-219
+stream_response(): lines 56-114
+run_one_shot(): lines 121-153
+run_interactive(): lines 154-219
+-->
 
 ## Implementation Details
 
 ### Design Patterns Used
 
 #### Registry Pattern
-**Implementation**: `coda/cli/command_registry.py:64-346`
+**Implementation**: [`coda/cli/command_registry.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/command_registry.py)
 
 ```python
-class CommandRegistry:  # line 64
+class CommandRegistry:
     """Central registry for all CLI commands."""
     
-    def __init__(self):  # line 67
-        self.commands: Dict[str, CommandDefinition] = {}  # line 68
-        self._initialize_commands()  # line 69
+    def __init__(self):
+        self.commands: Dict[str, CommandDefinition] = {}
+        self._initialize_commands()
 ```
 
+<!-- Line references:
+class CommandRegistry: line 64
+__init__: line 67
+self.commands: line 68
+_initialize_commands(): line 69
+-->
+
 #### Command Pattern
-**Implementation**: `coda/cli/shared/commands.py:23-367`
+**Implementation**: [`coda/cli/shared/commands.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/shared/commands.py)
 
 The command handler base class implements the command pattern:
 ```python
-class CommandHandler(ABC):  # line 23
+class CommandHandler(ABC):
     """Abstract base class for command handling."""
     
     @abstractmethod
-    async def handle_command(self, command: str, args: str) -> CommandResult:  # line 36
+    async def handle_command(self, command: str, args: str) -> CommandResult:
         """Handle a command with arguments."""
         pass
 ```
 
+<!-- Line references:
+CommandHandler class: lines 23-367
+handle_command method: line 36
+-->
+
 #### Template Method Pattern
-**Implementation**: `coda/cli/shared/commands.py:44-367`
+**Implementation**: [`coda/cli/shared/commands.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/shared/commands.py)
 
 Base class provides shared implementations that subclasses can use:
 ```python
-async def handle_mode_command(self, mode_name: str) -> CommandResult:  # line 44
+async def handle_mode_command(self, mode_name: str) -> CommandResult:
     """Shared implementation for mode switching."""
     # Implementation details...
 ```
+
+<!-- Line references:
+handle_mode_command: line 44
+Implementation in shared/commands.py: lines 44-367
+-->
 
 ### Data Flow
 
@@ -175,8 +221,8 @@ classDiagram
         +get_user_input()
     }
     
-    note for CommandHandler "Defined in shared/commands.py:23-367"
-    note for InteractiveCLI "Defined in interactive_cli.py:144-656"
+    note for CommandHandler "Base command handler class"
+    note for InteractiveCLI "Rich interactive CLI implementation"
 ```
 
 ## API Reference
@@ -184,7 +230,7 @@ classDiagram
 ### Public Functions
 
 #### `main(basic: bool, provider: str, model: str, chat: tuple, one_shot: bool) -> None`
-**Location**: `coda/cli/main.py:25`
+**Location**: [`coda/cli/main.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/main.py)
 
 **Purpose**: Main CLI entry point
 
@@ -195,50 +241,82 @@ classDiagram
 - `chat` (tuple): Initial chat messages
 - `one_shot` (bool): Exit after first response
 
+<!-- Line reference: line 25 -->
+
 ### Public Classes
 
 #### `InteractiveCLI`
-**Location**: `coda/cli/interactive_cli.py:144-656`
+**Location**: [`coda/cli/interactive_cli.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/interactive_cli.py)
 
 **Purpose**: Rich interactive CLI with auto-completion and themes
 
 **Key Methods**:
-- `__init__(self, provider, config, theme)`: Constructor (line 150)
-- `get_input(self) -> Optional[str]`: Get user input with features (line 361)
-- `process_slash_command(self, command: str) -> bool`: Handle commands (line 400)
-- `run(self)`: Main interactive loop (line 583)
+- `__init__(self, provider, config, theme)`: Constructor
+- `get_input(self) -> Optional[str]`: Get user input with features
+- `process_slash_command(self, command: str) -> bool`: Handle commands
+- `run(self)`: Main interactive loop
+
+<!-- Line references:
+Class definition: lines 144-656
+__init__: line 150
+get_input: line 361
+process_slash_command: line 400
+run: line 583
+-->
 
 #### `ChatSession`
-**Location**: `coda/cli/chat_session.py:22-219`
+**Location**: [`coda/cli/chat_session.py`](https://github.com/djvolz/coda-code-assistant/blob/main/coda/cli/chat_session.py)
 
 **Purpose**: Manages chat conversations with AI providers
 
 **Key Methods**:
-- `__init__(self, provider, config, theme, mode)`: Constructor (line 23)
-- `stream_response(self, prompt: str)`: Stream AI response (line 56)
-- `run_interactive(self, handler)`: Interactive chat loop (line 154)
+- `__init__(self, provider, config, theme, mode)`: Constructor
+- `stream_response(self, prompt: str)`: Stream AI response
+- `run_interactive(self, handler)`: Interactive chat loop
+
+<!-- Line references:
+Class definition: lines 22-219
+__init__: line 23
+stream_response: line 56
+run_interactive: line 154
+-->
 
 ## Configuration
 
 **Config File**: `~/.config/coda/config.toml`
 **Config Class**: `coda/configuration.py:CodaConfig`
 
-### Configuration Options Used
-| Option | Type | Default | Description | Used In |
-|--------|------|---------|-------------|---------|
-| default_provider | str | "ollama" | Default AI provider | main.py:56 |
-| theme | str | "monokai" | UI color theme | main.py:72 |
-| autosave.enabled | bool | True | Auto-save sessions | interactive_cli.py:234 |
-| debug | bool | False | Debug mode | error_handler.py:45 |
+### Configuration Options
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| default_provider | str | "ollama" | Default AI provider |
+| theme | str | "monokai" | UI color theme |
+| autosave.enabled | bool | True | Auto-save sessions |
+| debug | bool | False | Debug mode |
+
+<!-- Line references for config usage:
+default_provider: main.py:56
+theme: main.py:72
+autosave.enabled: interactive_cli.py:234
+debug: error_handler.py:45
+-->
 
 ## Dependencies
 
 ### Internal Dependencies
-- `coda.configuration`: Configuration management (main.py:12)
-- `coda.providers`: AI provider implementations (provider_manager.py:5)
-- `coda.session`: Session persistence (interactive_cli.py:17)
-- `coda.themes`: UI theming system (main.py:16)
-- `coda.agents`: Agent system for tools (agent_chat.py:6)
+- `coda.configuration`: Configuration management
+- `coda.providers`: AI provider implementations
+- `coda.session`: Session persistence
+- `coda.themes`: UI theming system
+- `coda.agents`: Agent system for tools
+
+<!-- Import line references:
+coda.configuration: main.py:12
+coda.providers: provider_manager.py:5
+coda.session: interactive_cli.py:17
+coda.themes: main.py:16
+coda.agents: agent_chat.py:6
+-->
 
 ### External Dependencies
 - `click>=8.1.7`: Command-line interface creation
@@ -253,31 +331,49 @@ classDiagram
 - Command tests: `tests/cli/test_basic_commands.py`
 
 ### Key Test Cases
-1. **Interactive Mode Tests** (`test_interactive_cli.py:23-145`): Tests CLI initialization and commands
-2. **Basic Mode Tests** (`test_basic_commands.py:15-89`): Tests basic mode functionality
-3. **Help System Tests** (`test_help_regressions.py:12-67`): Tests help text generation
+1. **Interactive Mode Tests**: Tests CLI initialization and commands
+2. **Basic Mode Tests**: Tests basic mode functionality
+3. **Help System Tests**: Tests help text generation
+
+<!-- Test file line references:
+Interactive Mode Tests: test_interactive_cli.py:23-145
+Basic Mode Tests: test_basic_commands.py:15-89
+Help System Tests: test_help_regressions.py:12-67
+-->
 
 ## Error Handling
 
 ### Exception Types
-- `ProviderError` (`error_handler.py:23`): Provider initialization failures
-- `ConfigurationError` (`error_handler.py:34`): Missing configuration
-- `KeyboardInterrupt`: Handled for clean exit (interactive_cli.py:589)
+- `ProviderError`: Provider initialization failures
+- `ConfigurationError`: Missing configuration
+- `KeyboardInterrupt`: Handled for clean exit
+
+<!-- Exception location references:
+ProviderError: error_handler.py:23
+ConfigurationError: error_handler.py:34
+KeyboardInterrupt handling: interactive_cli.py:589
+-->
 
 ### Error Flow
 ```python
-# From error_handler.py:20-65
 try:
     provider = initialize_provider()
 except ProviderError as e:
     self.display_error(e)  # User-friendly error display
 ```
 
+<!-- Code reference: error_handler.py:20-65 -->
+
 ## Performance Considerations
 
-1. **Lazy Loading**: Commands loaded on-demand (command_registry.py:69)
-2. **Streaming Responses**: AI responses streamed character by character (chat_session.py:73-98)
+1. **Lazy Loading**: Commands loaded on-demand
+2. **Streaming Responses**: AI responses streamed character by character
 3. **Async I/O**: Interactive mode uses async for responsiveness
+
+<!-- Implementation references:
+Lazy Loading: command_registry.py:69
+Streaming Responses: chat_session.py:73-98
+-->
 
 ## Security Considerations
 
@@ -301,7 +397,6 @@ coda chat --provider ollama --model llama3
 
 ### Advanced Usage
 ```python
-# From tests/cli/test_interactive_cli.py:45
 cli = InteractiveCLI(
     provider=mock_provider,
     config=config,
@@ -310,13 +405,21 @@ cli = InteractiveCLI(
 result = await cli.process_slash_command("/help")
 ```
 
+<!-- Example from: tests/cli/test_interactive_cli.py:45 -->
+
 ## Integration Points
 
 ### With Other Modules
-1. **Provider Module**: Called from `provider_manager.py:19-37`
-2. **Session Module**: Integrated in `interactive_cli.py:217-245`
-3. **Agent Module**: Used in `agent_chat.py:34-56`
+1. **Provider Module**: Provider initialization and management
+2. **Session Module**: Session persistence and restoration
+3. **Agent Module**: Tool execution and agent interactions
 4. **Theme Module**: Applied throughout UI rendering
+
+<!-- Integration line references:
+Provider Module: provider_manager.py:19-37
+Session Module: interactive_cli.py:217-245
+Agent Module: agent_chat.py:34-56
+-->
 
 ### Extension Points
 1. **New Commands**: Add to `command_registry.py` registry
@@ -325,10 +428,15 @@ result = await cli.process_slash_command("/help")
 
 ## Known Limitations
 
-1. **Windows Support**: Limited prompt-toolkit features on Windows (see main.py:45 comment)
-2. **Emoji Rendering**: Requires terminal with emoji support (see theme_selector.py:23)
+1. **Windows Support**: Limited prompt-toolkit features on Windows
+2. **Emoji Rendering**: Requires terminal with emoji support
 
-## Verification Checklist
+<!-- Code references:
+Windows Support comment: main.py:45
+Emoji Rendering: theme_selector.py:23
+-->
+
+<!-- Verification Checklist
 - [x] All file paths verified to exist
 - [x] All line numbers checked for accuracy  
 - [x] All class/function names validated
@@ -337,16 +445,17 @@ result = await cli.process_slash_command("/help")
 - [x] Examples tested from test files
 - [x] Cross-references to other modules verified
 - [x] Configuration options match actual usage
+-->
 
 ## References
 
 ### Related Documentation
-- [Architecture Overview](../../Architecture-Overview.md)
-- [Provider Module Architecture](../providers/README.md)
-- [Session Module Architecture](../session/README.md)
+- [Architecture Overview](Architecture.md)
+- [Provider Module Architecture](Architecture-3-Providers.md)
+- [Session Module Architecture](Architecture-5-Session.md)
 
 ### Source Files
-All files referenced in this document:
+<!-- All files referenced in this document -->
 - coda/cli/main.py
 - coda/cli/interactive_cli.py
 - coda/cli/command_registry.py

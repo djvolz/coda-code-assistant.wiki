@@ -295,7 +295,7 @@ For detailed information about specific modules, see:
 - [Agents Architecture](Architecture-2-Agents.md)
 - [Providers Architecture](Architecture-3-Providers.md)  
 - [Tools Architecture](Architecture-4-Tools.md)
-- Session Architecture (Coming Soon)
+- [Session Architecture](Architecture-5-Session.md)
 
 For integration documentation (Coming Soon):
 - Provider Integration Guide
