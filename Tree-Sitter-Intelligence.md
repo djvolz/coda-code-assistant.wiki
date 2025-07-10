@@ -1,12 +1,10 @@
-# Tree-Sitter Intelligence Feature
+# Tree-Sitter Intelligence
 
 ## Overview
 
-The Tree-Sitter Intelligence feature (`feature/tree-sitter`) adds comprehensive code intelligence capabilities to Coda using tree-sitter for parsing and analysis. It enables AI-powered code understanding, navigation, and analysis across 30+ programming languages.
+Coda's Tree-Sitter Intelligence provides comprehensive code intelligence capabilities using tree-sitter for parsing and analysis. It enables AI-powered code understanding, navigation, and analysis across 30+ programming languages.
 
-## What's New
-
-### 🎯 Core Features
+## Core Features
 
 1. **Code Analysis**: Extract definitions, imports, and references from source files
 2. **Multi-Language Support**: 30+ languages including Python, JavaScript, Java, Kotlin, PHP, and more
@@ -14,7 +12,7 @@ The Tree-Sitter Intelligence feature (`feature/tree-sitter`) adds comprehensive 
 4. **Hybrid Tools**: Both native (fast) and MCP (comprehensive) tool implementations
 5. **Smart Navigation**: Find definitions, analyze files, and understand code structure
 
-### 🛠 New Commands
+## Commands
 
 ```bash
 # Intelligence commands
@@ -27,32 +25,20 @@ coda /intel map [path]         # Map repository structure
 coda /intel stats              # Show language statistics
 ```
 
-### 🤖 AI Integration
+## AI Integration
 
-The AI assistant now understands code-related queries:
+The AI assistant understands code-related queries:
 - "Find the definition of MyClass"
 - "What does this file import?"
 - "Show me all functions in this directory"
 - "Analyze the structure of main.py"
 
-## Installation
-
-1. **Checkout the branch**:
-   ```bash
-   git checkout feature/tree-sitter
-   ```
-
-2. **Install dependencies** (if not already installed):
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Verify installation**:
-   ```bash
-   coda /intel help
-   ```
-
 ## Quick Start
+
+Verify the intelligence tools are available:
+```bash
+coda /intel help
+```
 
 ### In Chat
 ```bash
